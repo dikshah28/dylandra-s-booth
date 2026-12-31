@@ -1,0 +1,1164 @@
+:root {
+    --wine: #6b1d22;
+    --olive: #4d5630;
+    --sage: #8d966b;
+    --cream: #f1e8d8;
+    --paper: #faf5ea;
+    --ink: #3a2c20
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background: var(--cream);
+    color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif
+}
+
+h1,
+h2 {
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    margin: 0 0 8px;
+    color: var(--wine)
+}
+
+h1 {
+    font-size: clamp(2.4rem, 8vw, 4.5rem)
+}
+
+h2 {
+    font-size: clamp(1.9rem, 5vw, 3rem)
+}
+
+.plaid {
+    background-color: #b9b595;
+    background-image: repeating-linear-gradient(0deg, #4d563055 0 40px, transparent 40px 90px, #4d563088 90px 94px, transparent 94px 130px), repeating-linear-gradient(90deg, #4d563055 0 40px, transparent 40px 90px, #f1e8d888 90px 110px, transparent 110px 130px);
+    animation: drift 14s linear infinite
+}
+
+@keyframes drift {
+    to {
+        background-position: 0 130px, 130px 0
+    }
+}
+
+nav {
+    position: fixed;
+    z-index: 20;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 40px;
+    background: #faf5eae8;
+    box-shadow: 0 4px 16px #3a2c2030;
+    translate: 0 -130%;
+    visibility: hidden;
+    transition: .5s ease-in
+}
+
+nav.show {
+    translate: 0;
+    visibility: visible
+}
+
+nav a {
+    color: var(--ink);
+    text-decoration: none;
+    padding: 7px 11px;
+    border-radius: 30px;
+    font-size: 15px;
+    transition: .3s ease-in
+}
+
+nav a.on {
+    background: var(--wine);
+    color: var(--paper)
+}
+
+nav img {
+    width: 52px;
+    height: 52px;
+    margin-left: auto
+}
+
+.btn[hidden] {
+    display: none
+}
+
+.btn {
+    display: inline-block;
+    font: 600 1rem inherit;
+    font-family: inherit;
+    border: 0;
+    border-radius: 30px;
+    padding: 13px 26px;
+    background: var(--wine);
+    color: var(--paper);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .25s ease-in
+}
+
+.btn:hover {
+    transform: translateY(-3px)
+}
+
+.intro {
+    height: 260vh;
+    background: #16261c
+}
+
+.stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    display: grid;
+    place-items: center
+}
+
+.frame {
+    width: min(92vw, 90vh)
+}
+
+.frame img {
+    width: 100%;
+    display: block
+}
+
+.hint {
+    position: absolute;
+    bottom: 18px;
+    color: var(--paper)
+}
+
+#flash {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 45% 60%, #fff 20%, #fff6d5)
+}
+
+.page {
+    perspective: 1400px;
+    min-height: 100vh
+}
+
+.sheet {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 18px 60px;
+    transform-origin: left center;
+    background: var(--paper);
+    border-left: 14px double var(--sage);
+    box-shadow: 0 -8px 30px #3a2c2033;
+    overflow: hidden
+}
+
+.logo {
+    width: min(280px, 65vw);
+    animation: pop 1.2s ease-out both, bob 5s 1.2s ease-in-out infinite
+}
+
+@keyframes pop {
+    from {
+        scale: .3;
+        rotate: -25deg;
+        opacity: 0
+    }
+}
+
+@keyframes bob {
+    50% {
+        translate: 0 -12px
+    }
+}
+
+.card {
+    background: var(--paper);
+    border-radius: 22px;
+    padding: 22px 28px;
+    box-shadow: 0 8px 24px #3a2c2030
+}
+
+.pola {
+    margin: 0;
+    padding: 10px 10px 8px;
+    background: #fff;
+    box-shadow: 0 8px 20px #3a2c2040;
+    width: 190px
+}
+
+.pola img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block
+}
+
+figcaption {
+    font: 18px "Bradley Hand", "Segoe Print", cursive
+}
+
+.float {
+    position: absolute;
+    width: clamp(90px, 15vw, 170px);
+    animation: sway 6s ease-in-out infinite alternate
+}
+
+@keyframes sway {
+    from {
+        rotate: -8deg
+    }
+
+    to {
+        rotate: 7deg
+    }
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+    margin: 24px 0
+}
+
+.row figcaption {
+    opacity: 0;
+    transition: .35s ease-in
+}
+
+.row .pola:hover figcaption,
+.row .pola:focus figcaption {
+    opacity: 1
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(50px) rotate(0);
+    transition: .8s ease-out;
+    transition-delay: var(--d, 0s)
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: rotate(var(--r, 0deg))
+}
+
+.star {
+    position: absolute;
+    color: var(--wine);
+    font-size: 2rem
+}
+
+.film {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    max-width: 100%;
+    padding: 18px 12px;
+    scroll-snap-type: x mandatory;
+    background: repeating-linear-gradient(90deg, #f1e8d8 0 10px, transparent 10px 22px) top 5px left/100% 8px no-repeat, repeating-linear-gradient(90deg, #f1e8d8 0 10px, transparent 10px 22px) bottom 5px left/100% 8px no-repeat, #241b13
+}
+
+.film img {
+    width: 220px;
+    height: 165px;
+    object-fit: cover;
+    scroll-snap-align: center
+}
+
+.compare {
+    position: relative;
+    width: min(380px, 88vw);
+    aspect-ratio: 1;
+    border: 10px solid #fff;
+    box-shadow: 0 8px 24px #3a2c2040
+}
+
+.compare img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover
+}
+
+#after {
+    clip-path: inset(0 0 0 var(--cut, 50%))
+}
+
+.grain,
+.leak {
+    position: absolute;
+    inset: 0;
+    pointer-events: none
+}
+
+.grain {
+    opacity: .35;
+    mix-blend-mode: multiply;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+
+.leak {
+    mix-blend-mode: screen;
+    background: linear-gradient(110deg, #ff7a3399, transparent 40%, transparent 70%, #ffd36688);
+    animation: leak 6s ease-in-out infinite alternate
+}
+
+@keyframes leak {
+    to {
+        opacity: .3
+    }
+}
+
+input[type=range] {
+    width: min(380px, 88vw);
+    accent-color: var(--wine)
+}
+
+.chips button {
+    background: var(--cream);
+    color: var(--ink);
+    padding: 9px 18px
+}
+
+.chips .on {
+    background: var(--olive);
+    color: var(--paper)
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 12px
+}
+
+.strip {
+    width: 200px;
+    padding: 12px;
+    background: var(--paper);
+    box-shadow: 0 10px 28px #3a2c2050;
+    margin: 18px
+}
+
+.strip img {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0;
+    translate: 0 -60px;
+    transition: .6s ease-in
+}
+
+.strip.go img {
+    opacity: 1;
+    translate: 0
+}
+
+.strip img:nth-child(2) {
+    transition-delay: .5s
+}
+
+.strip img:nth-child(3) {
+    transition-delay: 1s
+}
+
+.strip .badge {
+    width: 56px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    opacity: 1;
+    translate: 0
+}
+
+.dl {
+    animation: drop 1s ease-in
+}
+
+@keyframes drop {
+    50% {
+        translate: 0 40px;
+        rotate: 5deg
+    }
+}
+
+footer {
+    margin-top: 30px;
+    background: var(--wine);
+    color: var(--paper);
+    padding: 14px 30px;
+    border-radius: 16px
+}
+
+@media(max-width:600px) {
+    nav a {
+        padding: 6px 7px;
+        font-size: 13px
+    }
+
+    .float {
+        opacity: .75
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none !important;
+        transition: none !important
+    }
+}
+
+nav {
+    background: #faf5eab0;
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
+    border: 1px solid #fff9
+}
+
+.btn {
+    min-height: 48px;
+    transition: transform .35s cubic-bezier(.3, 1.8, .5, 1), background .2s
+}
+
+.btn:active {
+    transform: scale(.94)
+}
+
+.btn:disabled {
+    opacity: .5
+}
+
+.card {
+    background: #faf5ead9;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 28px
+}
+
+.chips.seg {
+    background: #7676801f;
+    border-radius: 16px;
+    padding: 4px;
+    gap: 2px
+}
+
+.seg .btn {
+    background: none;
+    color: var(--ink);
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 14px
+}
+
+.seg .btn.on {
+    background: #fff;
+    box-shadow: 0 2px 8px #0002
+}
+
+input[data-fx] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 51px;
+    height: 31px;
+    border-radius: 20px;
+    background: #78788040;
+    vertical-align: middle;
+    position: relative;
+    transition: .25s
+}
+
+input[data-fx]:after {
+    content: "";
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    top: 2px;
+    left: 2px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 5px #0004;
+    transition: .3s cubic-bezier(.3, 1.5, .5, 1)
+}
+
+input[data-fx]:checked {
+    background: var(--olive)
+}
+
+input[data-fx]:checked:after {
+    left: 22px
+}
+
+.cam {
+    position: relative;
+    width: min(520px, 88vw);
+    aspect-ratio: 4/3;
+    background: #000;
+    border-radius: 26px;
+    overflow: hidden;
+    color: #fff;
+    display: grid;
+    place-items: center
+}
+
+.cam video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1)
+}
+
+#count {
+    position: relative;
+    font-size: 7rem;
+    font-weight: 700;
+    text-shadow: 0 4px 20px #0008
+}
+
+#count.tick {
+    animation: tick .8s ease-out
+}
+
+@keyframes tick {
+    from {
+        scale: 1.6;
+        opacity: 0
+    }
+}
+
+.thumbs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 12px
+}
+
+.thumbs i {
+    width: 72px;
+    height: 54px;
+    border-radius: 10px;
+    background: #7676802e center/cover;
+    transition: .4s cubic-bezier(.3, 1.8, .5, 1)
+}
+
+.thumbs i.got {
+    scale: 1.1
+}
+
+.sign {
+    margin: -2px -6px -7px 0;
+    line-height: 1;
+    font: 10px "Special Elite", "American Typewriter", "Courier New", monospace;
+    color: #000;
+    text-align: right
+}
+
+@media(max-width:600px) {
+    nav {
+        gap: 0
+    }
+
+    nav a {
+        padding: 6px;
+        font-size: 12px
+    }
+
+    nav img {
+        width: 40px;
+        height: 40px
+    }
+}
+
+
+/* =====================================
+   RESPONSIVE SCROLL & SECTION LAYOUT
+===================================== */
+
+/* Smooth navigation */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* Each section */
+.page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+    perspective: 1400px;
+}
+
+/* Main paper layout */
+
+.sheet {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 115px 20px 55px;
+
+    transform-origin: left center;
+    background: var(--paper);
+    border-left: 14px double var(--sage);
+    box-shadow: 0 -8px 30px #3a2c2033;
+
+    /* Prevent content from being cut off */
+    overflow: visible;
+}
+
+
+/* Keep cards within the available screen */
+.card {
+    width: min(100%, 760px);
+    max-width: 760px;
+    margin: auto;
+    padding: clamp(20px, 3vw, 32px);
+}
+
+/* Booth camera */
+.cam {
+    width: min(520px, 85vw, 55svh);
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 20px auto;
+}
+
+/* Memories section */
+#memories .sheet {
+    gap: 12px;
+}
+
+#memories .row {
+    width: 100%;
+    align-items: center;
+    gap: clamp(15px, 3vw, 30px);
+}
+
+/* Filter studio */
+#filters .card {
+    max-width: 600px;
+}
+
+/* Photo strip */
+#reveal .sheet {
+    gap: 12px;
+}
+
+.strip {
+    width: min(250px, 75vw);
+}
+
+/* Fixed navigation */
+nav {
+    width: calc(100% - 24px);
+    left: 12px;
+    right: 12px;
+    top: 10px;
+    z-index: 100;
+}
+
+/* Ensure navigation links remain accessible */
+nav a {
+    white-space: nowrap;
+}
+
+/* Intro scroll section */
+.intro {
+    height: 180vh;
+}
+
+.stage {
+    height: 100vh;
+    height: 100svh;
+}
+
+/* =====================================
+   SHORT SCREEN ADJUSTMENTS
+===================================== */
+
+@media (max-height: 760px) and (min-width: 601px) {
+
+    .sheet {
+        padding-top: 95px;
+        padding-bottom: 35px;
+    }
+
+    .card {
+        padding: 20px 24px;
+    }
+
+    .cam {
+        width: min(420px, 45svh);
+        margin: 12px auto;
+    }
+
+    .thumbs {
+        margin: 8px;
+    }
+}
+
+/* =====================================
+   MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 600px) {
+
+    .sheet {
+        padding: 105px 14px 45px;
+    }
+
+    .card {
+        width: 100%;
+        padding: 22px 16px;
+    }
+
+    .cam {
+        width: 100%;
+        max-width: 420px;
+        aspect-ratio: 4 / 3;
+    }
+
+    nav {
+        gap: 1px;
+        padding: 5px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 7px 8px;
+    }
+
+    nav img {
+        width: 36px;
+        height: 36px;
+    }
+
+    .row {
+        gap: 18px;
+    }
+
+    .pola {
+        width: min(160px, 42vw);
+    }
+
+    .film img {
+        width: 170px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ===== STABLE SECTION LAYOUT ===== */
+
+html {
+    scroll-behavior: auto;
+}
+
+
+.page {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+
+    /* RESTORE 3D PERSPECTIVE */
+    perspective: 1400px;
+    perspective-origin: left center;
+}
+
+.sheet {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    height: auto;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 110px 24px 55px;
+
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    will-change: transform;
+
+    background: var(--paper);
+    border-left: 14px double var(--sage);
+    box-shadow: 0 -8px 30px #3a2c2033;
+
+    overflow: hidden;
+}
+
+
+/* Consistent card positioning */
+.card {
+    width: min(100%, 700px);
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+/* Booth layout */
+#booth .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#booth .cam {
+    width: min(480px, 80vw, 42svh);
+    max-width: 100%;
+    aspect-ratio: 4 / 3;
+    margin: 10px auto;
+}
+
+#booth .thumbs {
+    margin: 8px;
+}
+
+/* Filter layout */
+#filters .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Photos */
+#memories .row {
+    align-items: center;
+    max-width: 100%;
+}
+
+/* Strip */
+#reveal .sheet {
+    justify-content: center;
+}
+
+/* Responsive laptop and tablet */
+@media (max-height: 800px) {
+    .sheet {
+        padding-top: 100px;
+        padding-bottom: 35px;
+    }
+
+    #booth .cam {
+        width: min(400px, 38svh);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .sheet {
+        padding: 105px 14px 40px;
+    }
+
+    .card {
+        padding: 20px 14px;
+    }
+
+    #booth .cam {
+        width: min(100%, 420px);
+        max-height: 42svh;
+    }
+
+    nav {
+        gap: 0;
+    }
+
+    nav a {
+        padding: 6px 7px;
+        font-size: 12px;
+    }
+}
+
+
+/* =================================
+   BOOTH - VIEWPORT FIT
+================================= */
+
+#booth .sheet {
+    justify-content: center;
+    padding: 105px 20px 35px;
+}
+
+#booth .card {
+    width: min(100%, 650px);
+    padding: 20px 24px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+#booth h2 {
+    margin: 0 0 5px;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+#booth #msg {
+    margin: 5px 0 10px;
+}
+
+#booth .cam {
+    width: min(420px, 65vw, 32svh);
+    aspect-ratio: 4 / 3;
+    margin: 5px auto;
+    flex-shrink: 1;
+}
+
+#booth .thumbs {
+    margin: 8px;
+    gap: 8px;
+}
+
+#booth .thumbs i {
+    width: 65px;
+    height: 48px;
+}
+
+#booth .chips {
+    margin: 5px;
+    gap: 5px;
+}
+
+#booth .seg .btn {
+    min-height: 34px;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+#booth #snap,
+#booth #backup {
+    margin-top: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+/* Short laptop screens */
+@media (max-height: 800px) {
+    #booth .sheet {
+        padding-top: 95px;
+        padding-bottom: 25px;
+    }
+
+    #booth .card {
+        padding: 14px 20px;
+        gap: 3px;
+    }
+
+    #booth .cam {
+        width: min(340px, 60vw, 27svh);
+    }
+
+    #booth .thumbs {
+        margin: 5px;
+    }
+
+    #booth .thumbs i {
+        width: 55px;
+        height: 40px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+    #booth .card {
+        padding: 18px 12px;
+    }
+
+    #booth .cam {
+        width: min(100%, 350px);
+        max-height: 32svh;
+    }
+}
+
+
+/* Move Booth and Filter cards slightly upwards */
+
+#booth .sheet,
+#filters .sheet {
+    justify-content: flex-start;
+    padding-top: 90px;
+}
+
+/* Booth card */
+#booth .card {
+    margin-top: 5px;
+}
+
+/* Filter Studio card */
+#filters .card {
+    margin-top: 5px;
+}
+
+/* Short laptop screens */
+@media (max-height: 800px) {
+    #booth .sheet,
+    #filters .sheet {
+        padding-top: 85px;
+    }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 600px) {
+    #booth .sheet,
+    #filters .sheet {
+        padding-top: 100px;
+    }
+}
+
+
+/* Move Filter Studio further upwards */
+
+#filters .sheet {
+    justify-content: flex-start;
+    padding-top: 65px;
+}
+
+#filters .card {
+    margin-top: 0;
+    transform: translateY(-15px);
+}
+
+/* Short laptop screens */
+@media (max-height: 800px) {
+    #filters .sheet {
+        padding-top: 55px;
+    }
+
+    #filters .card {
+        transform: translateY(-20px);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #filters .sheet {
+        padding-top: 90px;
+    }
+
+    #filters .card {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* =================================
+   BOOTH - BIGGER CAMERA FRAME
+================================= */
+
+#booth .cam {
+    width: min(500px, 75vw, 42svh);
+    aspect-ratio: 4 / 3;
+    margin: 10px auto;
+}
+
+#booth .card {
+    padding: 22px 28px;
+}
+
+/* =================================
+   FILTER STUDIO - COMPACT CARD
+================================= */
+
+#filters .card {
+    width: min(100%, 520px);
+    padding: 15px 20px;
+    gap: 7px;
+}
+
+#filters h2 {
+    margin: 0 0 5px;
+}
+
+#filters .compare {
+    max-height: 230px;
+    margin: 8px auto;
+}
+
+#filters .chips {
+    margin: 5px 0;
+}
+
+#filters .btn {
+    padding: 7px 14px;
+}
+
+/* Short laptop screens */
+@media (max-height: 800px) {
+    #booth .cam {
+        width: min(460px, 70vw, 38svh);
+    }
+
+    #filters .card {
+        padding: 12px 16px;
+    }
+
+    #filters .compare {
+        max-height: 190px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    #booth .cam {
+        width: min(100%, 420px);
+        max-height: 38svh;
+    }
+
+    #filters .card {
+        width: 100%;
+        padding: 14px;
+    }
+}
+

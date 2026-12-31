@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dylandra’s Booth</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav id="nav"><a href="#home">Home</a><a href="#booth">Booth</a><a href="#memories">Photos</a><a
+      href="#filters">Filters</a><a href="#reveal">Strip</a><img src="logo.png" alt="Dylandra’s Booth logo"></nav>
+  <div id="flash"></div>
+
+  <div class="intro" id="intro">
+    <div class="stage">
+      <div class="frame" id="frame"><img src="photo1.jpg" alt="Girl with a vintage camera"></div>
+      <span class="hint">Scroll to take the shot</span>
+    </div>
+  </div>
+
+  <section class="page" id="home">
+    <div class="sheet plaid">
+      <figure class="pola float" style="left:4%;top:14%" data-speed=".25"><img class="shot" src="photo1.jpg" alt="">
+      </figure>
+      <figure class="pola float" style="right:4%;top:24%;animation-delay:-3s" data-speed=".5"><img class="shot"
+          src="photo2.jpg" alt=""></figure>
+      <figure class="pola float" style="left:8%;bottom:5%;animation-delay:-2s" data-speed=".4"><img class="shot"
+          src="photo3.jpg" alt=""></figure>
+      <img class="logo" src="logo.png" alt="">
+      <div class="card reveal" style="position:relative">
+        <h1>Dylandra’s Booth</h1>
+        <p>Capture. Cherish. Repeat.</p><a class="btn" href="#booth">Step Inside</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="booth">
+    <div class="sheet plaid">
+      <div class="card">
+        <h2>Strike a pose</h2>
+        <p id="msg">Three photos, three seconds apart.</p>
+        <div class="cam"><video id="video" autoplay playsinline muted></video><span id="count"></span></div>
+        <div class="thumbs"><i></i><i></i><i></i></div>
+        <div class="chips seg"></div>
+        <button class="btn" id="snap">Take 3 photos</button>
+        <label class="btn" id="backup" hidden>Open phone camera<input type="file" id="native" accept="image/*"
+            capture="user" hidden></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="memories">
+    <div class="sheet">
+      <span class="star reveal" style="top:14%;left:10%;--d:.5s">✦</span><span class="star reveal"
+        style="top:22%;right:12%;--d:.8s">✦</span>
+      <h2 class="reveal">Photo memories</h2>
+      <p class="reveal" style="--d:.2s">Hover or tap a photo to read the note.</p>
+      <div class="row">
+        <figure tabindex="0" class="pola reveal" style="--r:-5deg"><img class="shot" src="photo1.jpg" alt="Memory one">
+          <figcaption>say cheese!</figcaption>
+        </figure>
+        <figure tabindex="0" class="pola reveal" style="--r:3deg;--d:.2s"><img class="shot" src="photo2.jpg"
+            alt="Memory two">
+          <figcaption>those eyes</figcaption>
+        </figure>
+        <figure tabindex="0" class="pola reveal" style="--r:-2deg;--d:.4s"><img class="shot" src="photo3.jpg"
+            alt="Memory three">
+          <figcaption>one more click</figcaption>
+        </figure>
+      </div>
+      <div class="film reveal"><img class="shot" src="photo1.jpg" alt=""><img class="shot" src="photo2.jpg" alt=""><img
+          class="shot" src="photo3.jpg" alt=""><img class="shot" src="photo1.jpg" alt=""><img class="shot"
+          src="photo2.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <section class="page" id="filters">
+    <div class="sheet plaid">
+      <div class="card reveal">
+        <h2>Filter studio</h2>
+        <div class="compare"><img class="shot" id="before" src="photo1.jpg" alt="Original"><img class="shot" id="after"
+            src="photo1.jpg" alt="Filtered">
+          <div class="grain" id="grain"></div>
+          <div class="leak" id="leak"></div>
+        </div>
+        <input type="range" id="cut" value="50" aria-label="Before and after">
+        <div class="chips seg"></div>
+        <div class="chips"><label><input type="checkbox" checked data-fx="grain"> Film grain</label><label><input
+              type="checkbox" checked data-fx="leak"> Light leak</label></div>
+        <label class="btn">Use your photo<input type="file" id="file" accept="image/*" hidden></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="reveal">
+    <div class="sheet">
+      <h2 class="reveal">The reveal</h2>
+      <div class="strip" id="strip"><img class="shot" src="photo1.jpg" alt=""><img class="shot" src="photo2.jpg"
+          alt=""><img class="shot" src="photo3.jpg" alt="">
+        <div class="sign">Dylandra’s Booth</div>
+      </div>
+      <button class="btn" id="save">Download photo strip</button>
+      <footer class="reveal">Made with love at Dylandra’s Booth ♥</footer>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
